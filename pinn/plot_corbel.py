@@ -291,8 +291,8 @@ def fig_corbel_combined():
     q = ax_c.get_position()
     ax_c.set_position((x_new, q.y0, q.x1 - x_new, q.height))
     fig.canvas.draw()
-    F.fig_panel(fig, ax_g, 'a', 'the corbel and its load path')
-    F.fig_panel(fig, ax_c, 'b', 'anchored trace vs reference')
+    F.fig_panel(fig, ax_g, 'a', 'corbel geometry and load path')
+    F.fig_panel(fig, ax_c, 'b', 'anchored network against the reference')
     gb = ax_g.get_position()
     fig.text(gb.x0 + gb.width / 2, gb.y0 - 0.045,
              "section $500 \\times 400 \\times 300$ mm,  "

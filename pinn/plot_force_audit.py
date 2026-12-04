@@ -107,7 +107,7 @@ def main() -> None:
     F.clean(ax)
     ax.legend(loc="center", bbox_to_anchor=(0.45, 0.55), fontsize=F.FS_ANNOT,
               frameon=True, ncol=1)
-    F.panel(ax, 'a', 'free edges must carry zero')
+    F.panel(ax, 'a', 'vertical stress on the free edges')
 
     ys = np.arange(len(rows))[::-1]
     for y, (name, vals) in zip(ys, rows):
@@ -124,7 +124,7 @@ def main() -> None:
     ax2.minorticks_off()
     ax2.set_xlabel("free-edge traction / applied load")
     F.clean(ax2)
-    F.panel(ax2, 'b', 'every network checked')
+    F.panel(ax2, 'b', 'free-edge traction, physics-loss networks')
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"force_audit.{ext}", dpi=300)
     plt.close(fig)

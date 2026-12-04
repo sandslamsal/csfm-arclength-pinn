@@ -159,7 +159,7 @@ def main() -> None:
                mew=1.4, color="0.35", label="measured backbone"),
         Line2D([], [], ls="-", lw=2.2, color="0.35", label="reference"),
         Line2D([], [], ls=(0, (6, 2, 1.4, 2)), lw=2.0, color="0.35",
-               label="arc-length network"),
+               label="strain-anchored network"),
     ]
     # Upper right is the one in-axes region with no content: the
     # curves end by 45 mm below 880 kN and the VK3 star tops out at
@@ -276,7 +276,7 @@ def main() -> None:
     y_c = bbs.y1 + 0.022          # just above panel c, clear of b's label
     fig.text(bbs.x0 - 0.006, y_c, 'c', fontsize=F.FS_PANEL,
              fontweight='bold', va='bottom', ha='left')
-    fig.text(bbs.x0 - 0.006 + 0.034, y_c, 'level versus sensitivity',
+    fig.text(bbs.x0 - 0.006 + 0.034, y_c, 'peak against reinforcement ratio',
              fontsize=F.FS_LABEL, fontweight='bold', va='bottom',
              ha='left', color='0.15')
 

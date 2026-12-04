@@ -196,7 +196,7 @@ def fig_equilibrium_path():
                 xytext=(delta[i_peak] - 0.4, lam[i_peak] + 0.13),
                 fontsize=F.FS_ANNOT, color=F.GREEN, ha="right",
                 fontweight="bold")
-    ax.annotate(rf"reference $\lambda = {ref_pk_lam:.3f}$ at "
+    ax.annotate(rf"reference $\lambda = {ref_pk_lam:.4f}$ at "
                 rf"{ref_pk_delta:.2f} mm",
                 xy=(ref_pk_delta, ref_pk_lam),
                 xytext=(ref_pk_delta + 0.45, ref_pk_lam - 0.38),
@@ -210,7 +210,7 @@ def fig_equilibrium_path():
     ax.set_xlim(0, delta.max() * 1.02)
     ax.set_ylim(0, max(lam.max(), sec_lam.max()) * 1.12)
     F.clean(ax)
-    F.heading(ax, 'the curve passes the peak in one forward pass')
+    F.heading(ax, 'load-deflection curves of the deep beam')
     F.place_legend(ax, fontsize=F.FS_LEGEND)
     out = FIGDIR / "equilibrium_path.png"
     F.save(fig, out)
@@ -395,14 +395,14 @@ def fig_loss_history():
                     ha="center", va="bottom", fontsize=F.FS_ANNOT,
                     color="0.35", rotation=rot)
     plabel(x_el / 2, r"elastic, $\alpha = 0$")
-    plabel(x_el + BAND / 2, "bypassed", rot=90)
+    plabel(x_el + BAND / 2, "reset", rot=90)
     plabel((x_el + BAND + x_cr) / 2, r"full CSFM, $\alpha = 1$")
     plabel((rx0 + x_end) / 2, "refine", rot=90)
 
     for ax in (ax_phys, ax_arc):
         F.clean(ax)
-    F.panel(ax_phys, 'a', 'physics losses through the curriculum')
-    F.panel(ax_arc, 'b', 'the arc constraint stays pinned')
+    F.panel(ax_phys, 'a', 'physics losses')
+    F.panel(ax_arc, 'b', 'arc-length loss at its fixed weight')
     fig.tight_layout()
     out = FIGDIR / "loss_history.png"
     F.save(fig, out)
@@ -447,8 +447,8 @@ def fig_parametrisation():
 
     for ax in (ax1, ax2):
         F.clean(ax)
-    F.panel(ax1, 'a', 'the deflection sweeps the window')
-    F.panel(ax2, 'b', 'the load factor passes its peak')
+    F.panel(ax1, 'a', 'loaded-patch deflection')
+    F.panel(ax2, 'b', 'load factor')
     fig.tight_layout()
     out = FIGDIR / "parametrisation.png"
     F.save(fig, out)
@@ -574,7 +574,7 @@ def fig_geometry():
 
     # mesh + thickness annotations
     ax.text(L / 2, 265,
-            rf"CST mesh  $n_x \!\times\! n_y = {nx}\!\times\!{ny}$",
+            rf"mesh of constant-strain triangles, ${nx}\!\times\!{ny}$",
             ha="center", va="center", fontsize=F.FS_LABEL, color="0.4",
             bbox=dict(facecolor="white", edgecolor="none", alpha=0.75))
     ax.text(L * 0.97, H * 0.93,

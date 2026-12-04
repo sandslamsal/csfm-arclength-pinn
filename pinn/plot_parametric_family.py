@@ -104,8 +104,8 @@ def main() -> None:
     ], loc="best", fontsize=F.FS_ANNOT)
 
     fig.tight_layout(rect=(0, 0, 1, 0.93))
-    F.fig_panel(fig, ax, 'a', 'one network, the whole family')
-    F.fig_panel(fig, ax_p, 'b', 'capacity against section loss')
+    F.fig_panel(fig, ax, 'a', 'load-deflection curves of the family')
+    F.fig_panel(fig, ax_p, 'b', 'peak load factor against section loss')
     out = FIGDIR / "parametric_family.png"
     F.save(fig, out)
     plt.close(fig)

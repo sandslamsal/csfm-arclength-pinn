@@ -152,8 +152,8 @@ def main() -> None:
               transform=ax_w.transAxes, fontsize=F.FS_ANNOT,
               color="0.35", va="bottom")
 
-    F.fig_panel(fig, ax, 'a', 'reach against boundary fidelity')
-    F.fig_panel(fig, ax_w, 'b', 'the adaptive weight, logged')
+    F.fig_panel(fig, ax, 'a', 'reach against free-edge residual')
+    F.fig_panel(fig, ax_w, 'b', 'adaptive weight on the free edges')
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     F.save(fig, FIGDIR / "validity_frontier.png")
     plt.close(fig)

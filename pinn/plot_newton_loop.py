@@ -76,22 +76,22 @@ def main() -> None:
             bx.plot(d, cut, ls="none", marker="^", ms=3.2, color=SEED_COL[k],
                     label="worst section" if k == 0 else None)
         ax.set_xlim(0, S); ax.set_ylim(0, None)
-        ax.set_xlabel(r"loaded-patch deflection $\delta$  (mm)")
+        ax.set_xlabel(r"deflection $\delta$ (mm)")
         if j == 0:
             ax.set_ylabel(r"load factor $\lambda$")
         F.clean(ax)
         F.panel(ax, letters[j], name)
         bx.set_yscale("log"); bx.set_ylim(0.005, 20); bx.set_xlim(0, S)
         bx.axhline(1.0, color=F.GRAY, lw=0.7, ls=(0, (3, 2)))
-        bx.set_xlabel(r"loaded-patch deflection $\delta$  (mm)")
+        bx.set_xlabel(r"deflection $\delta$ (mm)")
         if j == 0:
             bx.set_ylabel(r"error (% of $\lambda P_\mathrm{ref}$)")
         F.clean(bx)
-        F.panel(bx, letters[3 + j], "free body")
+        F.panel(bx, letters[3 + j], "free-body check")
         if bench == "wall":
             ax.set_xticks([0, 15, 30, 45]); bx.set_xticks([0, 15, 30, 45])
     from matplotlib.lines import Line2D
-    hs = [Line2D([], [], color=F.GREEN, lw=1.4, label="network, three seeds"),
+    hs = [Line2D([], [], color=F.GREEN, lw=1.4, label="Newton-trained network, three seeds"),
           Line2D([], [], color=F.BLACK, ls="none", marker="o", ms=3.2, mfc="white", mew=0.9,
                  label="path A"),
           Line2D([], [], color=F.BLUE, ls="none", marker="s", ms=2.8, mfc="white", mew=0.9,
