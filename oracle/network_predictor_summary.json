@@ -1,0 +1,178 @@
+{
+ "deepbeam": {
+  "previous": {
+   "converged": 28,
+   "steps": 28,
+   "iters_per_converged": 76.75,
+   "iters_total": 2149,
+   "start_resid_median": 0.8528952040351279,
+   "start_resid_range": [
+    0.6333577234705634,
+    1.2376831563389312
+   ],
+   "converged_to_mm": 7.0,
+   "converged_within_net_steps": 27,
+   "n_net_steps": 27,
+   "lam_peak": 1.38174320135538,
+   "delta_peak": 4.0,
+   "fallback_steps": 0
+  },
+  "secant": {
+   "converged": 28,
+   "steps": 28,
+   "iters_per_converged": 14.107142857142858,
+   "iters_total": 395,
+   "start_resid_median": 0.039170179427699646,
+   "start_resid_range": [
+    0.008655241704527946,
+    1.0539705007658695
+   ],
+   "converged_to_mm": 7.0,
+   "converged_within_net_steps": 27,
+   "n_net_steps": 27,
+   "lam_peak": 1.3576492007387981,
+   "delta_peak": 2.5,
+   "fallback_steps": 0
+  },
+  "network": {
+   "converged": 8,
+   "steps": 28,
+   "iters_per_converged": 236.0,
+   "iters_total": 3549,
+   "start_resid_median": 3.2383203650151873,
+   "start_resid_range": [
+    2.2765767858597905,
+    3.5479622911439073
+   ],
+   "converged_to_mm": 2.0,
+   "converged_within_net_steps": 7,
+   "n_net_steps": 27,
+   "lam_peak": 1.3296507040952512,
+   "delta_peak": 2.0,
+   "fallback_steps": 0
+  },
+  "network_unanchored": {
+   "converged": 12,
+   "steps": 28,
+   "iters_per_converged": 169.5,
+   "iters_total": 3257,
+   "start_resid_median": 4.004735657474876,
+   "start_resid_range": [
+    1.6239053570294903,
+    4.384023634323571
+   ],
+   "converged_to_mm": 3.0,
+   "converged_within_net_steps": 11,
+   "n_net_steps": 27,
+   "lam_peak": 1.3688125630502939,
+   "delta_peak": 3.0,
+   "fallback_steps": 0
+  }
+ },
+ "corbel": {
+  "previous": {
+   "converged": 34,
+   "steps": 60,
+   "iters_per_converged": 82.26470588235294,
+   "iters_total": 4459,
+   "start_resid_median": 2.0702391353640768,
+   "start_resid_range": [
+    1.1453490153169401,
+    4.264479114207203
+   ],
+   "converged_to_mm": 8.5,
+   "converged_within_net_steps": 33,
+   "n_net_steps": 39,
+   "lam_peak": 1.7654396276598248,
+   "delta_peak": 5.0,
+   "fallback_steps": 0
+  },
+  "secant": {
+   "converged": 43,
+   "steps": 60,
+   "iters_per_converged": 10.651162790697674,
+   "iters_total": 1163,
+   "start_resid_median": 0.024182288840619005,
+   "start_resid_range": [
+    0.010360823696612396,
+    0.5511067227252491
+   ],
+   "converged_to_mm": 8.5,
+   "converged_within_net_steps": 36,
+   "n_net_steps": 39,
+   "lam_peak": 1.7584075026884027,
+   "delta_peak": 5.0,
+   "fallback_steps": 0
+  },
+  "network": {
+   "converged": 1,
+   "steps": 60,
+   "iters_per_converged": 314.0,
+   "iters_total": 16885,
+   "start_resid_median": 1.0299210103086072,
+   "start_resid_range": [
+    0.9719781370958367,
+    1.419425806050395
+   ],
+   "converged_to_mm": 0.25,
+   "converged_within_net_steps": 0,
+   "n_net_steps": 39,
+   "lam_peak": 0.34446994861397595,
+   "delta_peak": 0.25,
+   "fallback_steps": 20
+  }
+ },
+ "wall": {
+  "previous": {
+   "converged": 44,
+   "steps": 45,
+   "iters_per_converged": 124.43181818181819,
+   "iters_total": 5675,
+   "start_resid_median": 3.819153534816246,
+   "start_resid_range": [
+    2.5657385371268244,
+    5.704296059296594
+   ],
+   "converged_to_mm": 33.0,
+   "converged_within_net_steps": 42,
+   "n_net_steps": 43,
+   "lam_peak": 2.4347711328481405,
+   "delta_peak": 33.0,
+   "fallback_steps": 0
+  },
+  "secant": {
+   "converged": 34,
+   "steps": 45,
+   "iters_per_converged": 18.529411764705884,
+   "iters_total": 1029,
+   "start_resid_median": 0.13198771192969486,
+   "start_resid_range": [
+    0.0399888822815608,
+    10.242456788100366
+   ],
+   "converged_to_mm": 33.0,
+   "converged_within_net_steps": 33,
+   "n_net_steps": 43,
+   "lam_peak": 2.4329859777986016,
+   "delta_peak": 33.0,
+   "fallback_steps": 0
+  },
+  "network": {
+   "converged": 26,
+   "steps": 45,
+   "iters_per_converged": 99.3076923076923,
+   "iters_total": 3243,
+   "start_resid_median": 8.711060442505314,
+   "start_resid_range": [
+    4.278737729546433,
+    9.040998942259531
+   ],
+   "converged_to_mm": 26.0,
+   "converged_within_net_steps": 25,
+   "n_net_steps": 43,
+   "lam_peak": 2.40769361322441,
+   "delta_peak": 26.0,
+   "fallback_steps": 1
+  }
+ }
+}

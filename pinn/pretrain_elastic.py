@@ -1,4 +1,4 @@
-"""Pre-train the P3 PINN on the elastic FE solution to escape the trivial
+"""Pre-train the arc-length PINN on the elastic FE solution to escape the trivial
 zero-attractor.
 
 The arc-length PINN has a strong local minimum at `u = lambda = 0`: the
@@ -33,12 +33,8 @@ import numpy as np
 import torch
 from torch import Tensor
 
-# Import local P3 model FIRST, then add P2's path for problem.py.
-# Reversing this order makes P2/pinn/model.py shadow P3/pinn/model.py.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from model import ArclengthPINN                                             # noqa: E402
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "P2" / "pinn"))
 from problem import DeepBeam                                                # noqa: E402
 
 torch.set_default_dtype(torch.float32)
@@ -46,9 +42,7 @@ SEED = 20260522
 U0 = 1.0e-3
 
 
-# --------------------------------------------------------------------------- #
 # Self-contained elastic CST FE solver
-# --------------------------------------------------------------------------- #
 
 
 def elastic_fe(prob: DeepBeam, nx: int = 40, ny: int = 20,
@@ -136,9 +130,7 @@ def elastic_fe(prob: DeepBeam, nx: int = 40, ny: int = 20,
     return xy, u_node, info
 
 
-# --------------------------------------------------------------------------- #
 # Bilinear interpolation from FE nodes to arbitrary (x, y)
-# --------------------------------------------------------------------------- #
 
 
 def bilinear_sample(xy_grid: np.ndarray, u_grid: np.ndarray,
@@ -175,9 +167,7 @@ def bilinear_sample(xy_grid: np.ndarray, u_grid: np.ndarray,
     return torch.from_numpy(u.astype(np.float32))
 
 
-# --------------------------------------------------------------------------- #
 # Supervised pre-training
-# --------------------------------------------------------------------------- #
 
 
 def pretrain(net: ArclengthPINN, prob: DeepBeam,

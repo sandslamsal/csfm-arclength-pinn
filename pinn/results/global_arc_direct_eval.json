@@ -1,0 +1,30 @@
+{
+ "global L2, direct rotation": {
+  "peak_lambda": 8.655554847791791e-05,
+  "delta_at_peak_mm": 0.0006042227614670992,
+  "delta_end_mm": 0.006056807469576597,
+  "lambda_end": -0.0031814351677894592,
+  "free_edges_over_load": 20134.018679712954,
+  "interior_over_load": 13527.136951728062,
+  "supports_over_load": 3889.5710733288815,
+  "ux_left_bearing_mm": 2.1550806195591576e-05,
+  "ux_right_bearing_mm": 5.315421104431152,
+  "ux_patch_mm": 5.302811145782471,
+  "mean_ux_mm": 5.094064235687256,
+  "horizontal_translation_share": 0.9851507544517517
+ },
+ "patch-restricted, direct rotation": {
+  "peak_lambda": 2.5299596786499023,
+  "delta_at_peak_mm": 1.7272439002990723,
+  "delta_end_mm": 10.236004829406738,
+  "lambda_end": 2.395181179046631,
+  "free_edges_over_load": 6.27974715391531,
+  "interior_over_load": 1.347392806670785,
+  "supports_over_load": 0.3089619839757544,
+  "ux_left_bearing_mm": 0.0001355661079287529,
+  "ux_right_bearing_mm": 0.025072863325476646,
+  "ux_patch_mm": 1.1627976894378662,
+  "mean_ux_mm": 0.2871222496032715,
+  "horizontal_translation_share": 0.12487354874610901
+ }
+}

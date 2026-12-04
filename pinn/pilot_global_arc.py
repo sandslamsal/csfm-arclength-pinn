@@ -1,4 +1,4 @@
-"""Pilot 2 (reviewer item 3.2): the global L2 arc-length constraint.
+"""Pilot 2: the global L2 arc-length constraint.
 
 The canonical arc loss constrains the speed of the LOADED PATCH alone;
 the corbel showed that surrogate admits a trivial-lateral attractor and

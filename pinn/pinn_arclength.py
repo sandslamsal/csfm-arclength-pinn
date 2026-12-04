@@ -1,6 +1,6 @@
-"""Arc-length-parametrised continuum CSFM PINN — P3 capstone.
+"""Arc-length-parametrized continuum CSFM PINN.
 
-Implements the METHOD.md (Research/P3/METHOD.md) design. The network maps
+The network maps
 (x, y, s) -> (u(x,y,s), lambda(s)) and is trained against:
 
   * equilibrium  : div sigma(eps(u)) + lambda(s) b = 0  on interior points
@@ -54,7 +54,7 @@ from problem import DeepBeam                                                # no
 # P2's hard `torch.where`-branched membrane(). The hard version returns
 # NaN gradients on the first backward pass at any constitutive-homotopy
 # alpha > 0, blocking all cracked-regime training. The smooth version
-# agrees with P2 to within 1% on representative strain states
+# agrees with the unsmoothed law to within 1% on representative strain states
 # (test_smooth_membrane.py) and is C1 across the e1 = 0, e2 = 0, steel
 # yield and parabola-plateau lines.
 from csfm_smooth import membrane_homotopy_smooth as membrane_homotopy       # noqa: E402
@@ -110,9 +110,7 @@ GRAD_CLIP_NORM = 1.0
 NAN_CHECK_EVERY = 1
 
 
-# --------------------------------------------------------------------------- #
 # Helpers
-# --------------------------------------------------------------------------- #
 
 
 def grad(out: Tensor, inp: Tensor) -> Tensor:
@@ -159,9 +157,7 @@ def equilibrium_residual(sx: Tensor, sy: Tensor, txy: Tensor,
     return rx, ry
 
 
-# --------------------------------------------------------------------------- #
 # Losses
-# --------------------------------------------------------------------------- #
 
 
 def compute_losses(net: ArclengthPINN, prob: DeepBeam, alpha: float,
@@ -283,9 +279,7 @@ def compute_losses(net: ArclengthPINN, prob: DeepBeam, alpha: float,
     return out
 
 
-# --------------------------------------------------------------------------- #
 # ReLoBraLo with random lookback (Bischof & Kraus 2021)
-# --------------------------------------------------------------------------- #
 
 
 class ReLoBraLo:
@@ -324,9 +318,7 @@ class ReLoBraLo:
         return sum(self.weights[n] * losses[n] for n in self.names)
 
 
-# --------------------------------------------------------------------------- #
 # Training pipeline
-# --------------------------------------------------------------------------- #
 
 
 def train(prob: DeepBeam, out_dir: Path, do_pretrain: bool = True) -> dict:
@@ -480,10 +472,10 @@ def plot_curve(net: ArclengthPINN, prob: DeepBeam, out_dir: Path) -> dict:
         delta = -uy.squeeze().numpy()
         lam_v = lam.squeeze().numpy()
     fig, ax = plt.subplots(figsize=(5, 4))
-    ax.plot(delta, lam_v, "o-", label="P3 arc-length PINN")
+    ax.plot(delta, lam_v, "o-", label="arc-length PINN")
     ax.set_xlabel("load-patch deflection delta (mm)")
     ax.set_ylabel("load factor lambda")
-    ax.set_title("P3 deepbeam — equilibrium path from PINN")
+    ax.set_title("deep beam: equilibrium path of the PINN")
     ax.grid(alpha=0.3)
     ax.legend()
     fig.tight_layout()
@@ -495,7 +487,7 @@ def plot_curve(net: ArclengthPINN, prob: DeepBeam, out_dir: Path) -> dict:
 def main() -> None:
     prob = DeepBeam()
     out_dir = Path(__file__).resolve().parent / "runs"
-    print(f"P3 arc-length PINN — deepbeam — out: {out_dir}")
+    print(f"arc-length PINN, deep beam, out: {out_dir}")
     info = train(prob, out_dir, do_pretrain=True)
     net = ArclengthPINN(width=96, depth=6)
     net.load_state_dict(torch.load(out_dir / "arclength_pinn.pt"))

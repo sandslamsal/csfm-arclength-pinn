@@ -13,7 +13,7 @@ supports. VK1 is a *cantilever* wall pier with two simultaneous loads:
 The wall is fully clamped along its bottom edge (y = 0). The
 experimentally measured ultimate horizontal force is V_u,exp = 725 kN
 (Bimschas 2010; concrete crushing + flexural yield). The corresponding
-load factor on the V_ref = 300 kN unit-load definition used by P2 is
+load factor on the V_ref = 300 kN unit-load definition is
 lambda_u,exp = V_u,exp / V_ref = 2.42.
 
 The CSFM material map (`membrane`) and the CST primitives are
@@ -30,9 +30,9 @@ unchanged from `arclength_oracle.py`. What is new here:
     displacement at the V-patch, accumulates F_dead into the RHS, and
     reports lambda_V = R_x_reaction / V_ref.
 
-Validation target: the P2 load-controlled reference reaches its
+Validation target: a load-controlled reference reaches its
 load-control capacity at lambda ~ 1.95 (δ_x ~ 20.8 mm) before the
-load-controlled Picard stalls. This driver should agree with P2's
+load-controlled Picard stalls. This driver should agree with that
 pre-peak branch and continue past the limit point onto the descending
 branch.
 """
@@ -53,9 +53,7 @@ from arclength_oracle import (Material, assemble as _assemble_unused,
 EPS = 1e-12
 
 
-# --------------------------------------------------------------------------- #
 # Problem + mesh
-# --------------------------------------------------------------------------- #
 
 
 @dataclass(frozen=True)
@@ -201,9 +199,7 @@ def build_vk1_mesh(prob: VK1Problem) -> VK1Mesh:
                    fixed=fixed, F_dead=F_dead)
 
 
-# --------------------------------------------------------------------------- #
 # Assembly + Picard
-# --------------------------------------------------------------------------- #
 
 
 def _assemble_to_coo(prob: VK1Problem, mesh: VK1Mesh,
@@ -536,9 +532,7 @@ def newton_displacement_control_vk1(
     return out
 
 
-# --------------------------------------------------------------------------- #
 # Driver: sweep horizontal delta past the limit point
-# --------------------------------------------------------------------------- #
 
 
 @dataclass
@@ -597,13 +591,11 @@ def trace_vk1_curve(
     return curve, u, diags
 
 
-# --------------------------------------------------------------------------- #
-# VK1 problem factory matching the P2 reinforcement
-# --------------------------------------------------------------------------- #
+# VK1 problem factory
 
 
 def vk1_default() -> VK1Problem:
-    """VK1 with the reinforcement densities from P2 (rho_l = 0.82%
+    """VK1 with the reinforcement densities of the test unit (rho_l = 0.82%
     flexural / vertical, rho_t = 0.08% shear / horizontal, with the
     top 300 mm of the wall having a denser hoop spacing)."""
     rho_l = 0.0082

@@ -1,4 +1,4 @@
-"""Reviewer item 2.2: both M4 arms over three seeds.
+"""Both M4 arms over three seeds.
 
 The physics-vs-no-physics comparison rested on one seed per arm, and the
 run-to-run spread between the headline family and the M4 arms is of the

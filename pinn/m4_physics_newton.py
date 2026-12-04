@@ -1,12 +1,10 @@
 """ABLATION: does the physics content earn its place in the surrogate?
 
 The parametric network is anchored to reference curves at four
-deterioration levels and also carries the physics losses. A referee is
-entitled to ask what the physics buys that fitting four curves would not,
-and the answer decides how the paper may describe itself: a
-physics-regularised surrogate if the physics improves prediction away
-from the anchors, and a supervised surrogate with extra steps if it does
-not.
+deterioration levels and also carries the physics losses. The question is
+what the physics adds to fitting four curves: if it improves prediction
+away from the anchors, the network is a physics-regularized surrogate; if
+not, it is a supervised surrogate.
 
 This variant answers that by training the SAME network on the SAME four
 anchors with the physics losses switched off, so the only difference is
@@ -147,7 +145,7 @@ def main() -> None:
     # migrating with the design parameter, because the post-peak field
     # physically bifurcates at the limit point and is not mirror
     # symmetric. The canonical single-design network does not use it
-    # either; see the symmetry caveat in the manuscript's limitations.
+    # either.
     net.symmetric = False
     net.load_state_dict(torch.load(ckpt))
     print(f"[anchor] warm start {ckpt.name}: S_max={S_MAX} "

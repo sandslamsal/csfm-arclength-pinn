@@ -98,8 +98,7 @@ def membrane(
 ) -> dict[str, Tensor]:
     """Cracked rotating compression field — port of continuum.ts::membrane().
 
-    soften=False forces k_c2 = 1 (no compression softening) -- the well-posed
-    cracked / strut-and-tie regime targeted by the parametric P2 PINN.
+    soften=False forces k_c2 = 1 (no compression softening).
 
     Returns a dict with the global stress components and diagnostics:
       sigma_x, sigma_y, tau_xy : global stress (MPa)

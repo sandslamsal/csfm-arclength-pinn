@@ -84,15 +84,17 @@ class ParametricArclengthPINN(nn.Module):
     """
 
     def __init__(self, width: int = 96, depth: int = 6,
-                 lam_width: int = 32, lam_depth: int = 3):
+                 lam_width: int = 32, lam_depth: int = 3, n_theta: int = 1):
         super().__init__()
-        layers: list[nn.Module] = [nn.Linear(4, width), nn.SiLU()]
+        # n_theta design parameters join both inputs (1 for the tie-loss
+        # family; 2 for the tie-loss x concrete-strength family)
+        layers: list[nn.Module] = [nn.Linear(3 + n_theta, width), nn.SiLU()]
         for _ in range(depth - 1):
             layers += [nn.Linear(width, width), nn.SiLU()]
         layers += [nn.Linear(width, 2)]
         self.field = nn.Sequential(*layers)
 
-        lam_layers: list[nn.Module] = [nn.Linear(2, lam_width), nn.SiLU()]
+        lam_layers: list[nn.Module] = [nn.Linear(1 + n_theta, lam_width), nn.SiLU()]
         for _ in range(lam_depth - 1):
             lam_layers += [nn.Linear(lam_width, lam_width), nn.SiLU()]
         lam_layers += [nn.Linear(lam_width, 1)]

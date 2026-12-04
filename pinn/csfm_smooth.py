@@ -44,10 +44,16 @@ _EPS = 1e-12
 # Must be << typical PINN training strains (~1e-5 to 1e-2 on the deep beam)
 # so the smooth blends agree with the original hard branches everywhere the
 # constitutive is non-trivial. Empirically, SHARP = 1e5 gives <1% deviation
-# from the P2 hard version on the cross-check states of
+# from the unsmoothed law on the cross-check states of
 # test_smooth_membrane.py while keeping the per-branch gradient bounded at
 # ~SHARP/4 = 2.5e4 (handled cleanly by Adam with gradient clipping).
 SHARP = 1.0e5
+
+# Rotation of the principal stresses to the global frame. "atan2" is the
+# original form; "direct" avoids the atan2
+# singularity at a hydrostatic strain state. Set with CSFM_ROTATION.
+import os                                                                  # noqa: E402
+ROTATION = os.environ.get("CSFM_ROTATION", "atan2")
 
 
 def soft_step(x: Tensor, sharp: float = SHARP) -> Tensor:
@@ -128,8 +134,21 @@ def membrane_smooth(
     )
     e1 = eav + rad
     e2 = eav - rad
-    theta = 0.5 * torch.atan2(gam_xy, eps_x - eps_y)
-    c, s = torch.cos(theta), torch.sin(theta)
+    if ROTATION == "atan2":
+        # atan2 form: atan2 is singular at a hydrostatic strain state
+        # (eps_x = eps_y, gamma_xy = 0), and its higher derivatives formed
+        # by the equilibrium residual return NaN there (runs/nan_replay_*).
+        theta = 0.5 * torch.atan2(gam_xy, eps_x - eps_y)
+        c, s = torch.cos(theta), torch.sin(theta)
+        c2_, s2_, cs_ = c * c, s * s, c * s
+    else:
+        # direct form: the rotation is formed from cos(2 theta) and
+        # sin(2 theta) divided by the regularized radius, which is bounded
+        # below by sqrt(_EPS), so every derivative stays finite.
+        cos2 = 0.5 * (eps_x - eps_y) / rad
+        sin2 = 0.5 * gam_xy / rad
+        c2_, s2_, cs_ = 0.5 * (1.0 + cos2), 0.5 * (1.0 - cos2), 0.5 * sin2
+        theta = 0.5 * torch.atan2(gam_xy.detach(), (eps_x - eps_y).detach())
 
     # ---- smooth case indicators ---------------------------------------
     e1_neg = soft_step(-e1, sharp)              # ~1 when e1 < 0
@@ -162,7 +181,7 @@ def membrane_smooth(
     sc2 = sc2 + e_t * soft_max0(e2, sharp)
 
     # ---- rotate principal -> global ----------------------------------
-    c2, s2, cs = c * c, s * s, c * s
+    c2, s2, cs = c2_, s2_, cs_
     sgx = c2 * sc1 + s2 * sc2
     sgy = s2 * sc1 + c2 * sc2
     sgxy = cs * sc1 - cs * sc2

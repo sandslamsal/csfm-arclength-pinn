@@ -1,0 +1,138 @@
+{
+  "corbel (anchored)": [
+    {
+      "s": 0.1,
+      "lam": 1.3286194801330566,
+      "delta_mm": 0.999458909034729,
+      "interior_over_P": 1.459824745428583,
+      "patch_over_P": 0.8150239904504764,
+      "reaction_over_P": -0.003175318888697876,
+      "free_abs_over_P": 2.6735030842984964,
+      "top_free_vertical_over_P": -0.15604208709920658,
+      "soffit_vertical_over_P": -0.09310875491434271
+    },
+    {
+      "s": 0.25,
+      "lam": 1.7719051837921143,
+      "delta_mm": 2.4987833499908447,
+      "interior_over_P": 1.0437502182312781,
+      "patch_over_P": 0.9017839588724781,
+      "reaction_over_P": -0.0017107768004156134,
+      "free_abs_over_P": 2.751536353131701,
+      "top_free_vertical_over_P": -0.05477525985136076,
+      "soffit_vertical_over_P": 0.07709220336255462
+    },
+    {
+      "s": 0.5,
+      "lam": 1.7521464824676514,
+      "delta_mm": 4.998240947723389,
+      "interior_over_P": 1.5099700731683365,
+      "patch_over_P": 0.9918252251259292,
+      "reaction_over_P": 5.016468928120041e-05,
+      "free_abs_over_P": 3.654437344041315,
+      "top_free_vertical_over_P": 0.13053834687139196,
+      "soffit_vertical_over_P": 0.2167125851670775
+    },
+    {
+      "s": 0.75,
+      "lam": 1.7460393905639648,
+      "delta_mm": 7.497952938079834,
+      "interior_over_P": 2.083305952569519,
+      "patch_over_P": 0.9389320435898346,
+      "reaction_over_P": 0.001101788850018161,
+      "free_abs_over_P": 4.341301960013218,
+      "top_free_vertical_over_P": 0.15333437838241332,
+      "soffit_vertical_over_P": 0.23493127163720412
+    },
+    {
+      "s": 0.9,
+      "lam": 1.7100552320480347,
+      "delta_mm": 8.997259140014648,
+      "interior_over_P": 2.5627998522201105,
+      "patch_over_P": 0.9027976958913092,
+      "reaction_over_P": 0.0016021798933699212,
+      "free_abs_over_P": 4.844557236491671,
+      "top_free_vertical_over_P": 0.14038826721974274,
+      "soffit_vertical_over_P": 0.21087124513613342
+    },
+    {
+      "s": 1.0,
+      "lam": 1.6735689640045166,
+      "delta_mm": 9.996249198913574,
+      "interior_over_P": 2.942886257678716,
+      "patch_over_P": 0.8806877607009583,
+      "reaction_over_P": 0.0020544782405058776,
+      "free_abs_over_P": 5.245289478469156,
+      "top_free_vertical_over_P": 0.13065559154599377,
+      "soffit_vertical_over_P": 0.17856164087905946
+    }
+  ],
+  "wall pier VK1 (strain-anchored)": [
+    {
+      "s": 0.1,
+      "lam": 1.0489495992660522,
+      "drift_mm": 4.30234432220459,
+      "interior_over_V": 38.00833509118187,
+      "V_patch_over_V": 0.031509748754066695,
+      "base_shear_over_V": -2.4196091176342347,
+      "base_axial_over_N": 1.389082583684991,
+      "N_plate_over_N": 0.9433580028227646,
+      "free_abs_over_V": 36.96567376505535
+    },
+    {
+      "s": 0.25,
+      "lam": 1.9315420389175415,
+      "drift_mm": 10.820042610168457,
+      "interior_over_V": 34.67910613592239,
+      "V_patch_over_V": 0.04854741672848155,
+      "base_shear_over_V": -2.5742165264689367,
+      "base_axial_over_N": 2.1363075601619523,
+      "N_plate_over_N": 1.0058745224110401,
+      "free_abs_over_V": 36.55579166549661
+    },
+    {
+      "s": 0.5,
+      "lam": 2.352701425552368,
+      "drift_mm": 21.851877212524414,
+      "interior_over_V": 30.68300783892315,
+      "V_patch_over_V": 0.06980668551895387,
+      "base_shear_over_V": -3.5792366820042067,
+      "base_axial_over_N": 3.250189895072993,
+      "N_plate_over_N": 1.0449986634637318,
+      "free_abs_over_V": 37.085054583772674
+    },
+    {
+      "s": 0.75,
+      "lam": 2.399447441101074,
+      "drift_mm": 33.08982849121094,
+      "interior_over_V": 30.964925308397138,
+      "V_patch_over_V": 0.06961538811095747,
+      "base_shear_over_V": -4.655973216778094,
+      "base_axial_over_N": 4.068951834796989,
+      "N_plate_over_N": 1.0191578217666515,
+      "free_abs_over_V": 36.640522072509455
+    },
+    {
+      "s": 0.9,
+      "lam": 2.4293770790100098,
+      "drift_mm": 39.92829513549805,
+      "interior_over_V": 31.286954541448658,
+      "V_patch_over_V": 0.060488809740231145,
+      "base_shear_over_V": -5.14218839216847,
+      "base_axial_over_N": 4.413398009808394,
+      "N_plate_over_N": 0.9450536396555657,
+      "free_abs_over_V": 35.117822643717396
+    },
+    {
+      "s": 1.0,
+      "lam": 2.465763568878174,
+      "drift_mm": 44.525909423828125,
+      "interior_over_V": 31.175604883422224,
+      "V_patch_over_V": 0.051713094418749196,
+      "base_shear_over_V": -5.368809355980565,
+      "base_axial_over_N": 4.582913791628649,
+      "N_plate_over_N": 0.8846024962933394,
+      "free_abs_over_V": 33.82239393375067
+    }
+  ]
+}

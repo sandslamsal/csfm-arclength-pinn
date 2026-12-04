@@ -6,8 +6,7 @@ drop-in span at the halving joint, and the squat wall pier as the
 substructure (the Bimschas test units are literally bridge piers).
 Panel b is the deep-beam benchmark unchanged.
 
-Writes ../figures/geometry.png (+ .pdf), replacing the single-panel
-version so the manuscript include is unchanged.
+Writes ../figures/geometry.png (+ .pdf).
 """
 from __future__ import annotations
 

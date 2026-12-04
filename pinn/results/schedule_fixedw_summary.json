@@ -1,0 +1,79 @@
+{
+ "rotation": "direct",
+ "weights": "fixed 1",
+ "completed_stages": [
+  {
+   "stage": 0,
+   "alpha": 0.0,
+   "S_max": 0.5,
+   "completed": true,
+   "wall_s": 1314.0432240962982,
+   "checkpoint": "arclength_pinn_stage1_a000_S005.pt"
+  },
+  {
+   "stage": 1,
+   "alpha": 0.0,
+   "S_max": 2.0,
+   "completed": true,
+   "wall_s": 974.8265111446381,
+   "checkpoint": "arclength_pinn_stage2_a000_S020.pt"
+  },
+  {
+   "stage": 2,
+   "alpha": 0.1,
+   "S_max": 2.0,
+   "completed": true,
+   "wall_s": 1147.271406173706,
+   "checkpoint": "arclength_pinn_stage3_a010_S020.pt"
+  },
+  {
+   "stage": 3,
+   "alpha": 0.25,
+   "S_max": 2.0,
+   "completed": true,
+   "wall_s": 963.0394880771637,
+   "checkpoint": "arclength_pinn_stage4_a025_S020.pt"
+  },
+  {
+   "stage": 4,
+   "alpha": 0.5,
+   "S_max": 2.0,
+   "completed": true,
+   "wall_s": 954.4525308609009,
+   "checkpoint": "arclength_pinn_stage5_a050_S020.pt"
+  },
+  {
+   "stage": 5,
+   "alpha": 0.5,
+   "S_max": 5.0,
+   "completed": true,
+   "wall_s": 950.3481938838959,
+   "checkpoint": "arclength_pinn_stage6_a050_S050.pt"
+  },
+  {
+   "stage": 6,
+   "alpha": 0.75,
+   "S_max": 5.0,
+   "completed": true,
+   "wall_s": 943.97429895401,
+   "checkpoint": "arclength_pinn_stage7_a075_S050.pt"
+  },
+  {
+   "stage": 7,
+   "alpha": 1.0,
+   "S_max": 5.0,
+   "completed": true,
+   "wall_s": 1055.4094378948212,
+   "checkpoint": "arclength_pinn_stage8_a100_S050.pt"
+  },
+  {
+   "stage": 8,
+   "alpha": 1.0,
+   "S_max": 10.0,
+   "completed": true,
+   "wall_s": 831.2460911273956,
+   "checkpoint": "arclength_pinn_stage9_a100_S100.pt"
+  }
+ ],
+ "last_good_stage": 8
+}

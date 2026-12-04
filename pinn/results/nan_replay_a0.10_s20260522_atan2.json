@@ -1,0 +1,18 @@
+{
+  "alpha": 0.1,
+  "S_max": 2.0,
+  "seed": 20260522,
+  "iters_run": 7,
+  "event": {
+    "iter": 6,
+    "loss_finite": true,
+    "terms": [
+      "eq"
+    ],
+    "op": "Function 'SubBackward0' returned nan values in its 0th output.",
+    "n_nan": 47136,
+    "n_inf": 0,
+    "forward_trace": "  File \"pinn/nan_replay.py\", line 93, in <module>\n  File \"pinn/nan_replay.py\", line 67, in main\n  File \"pinn/pinn_arclength.py\", line 184, in compute_losses\n  File \"pinn/pinn_arclength.py\", line 151, in stresses_homotopy\n  File \"pinn/csfm_smooth.py\", line 194, in membrane_homotopy_smooth\n  File \"pinn/csfm_smooth.py\", line 131, in membrane_smooth\n    theta = 0.5 * torch.atan2(gam_xy, eps_x - eps_y)",
+    "wall_s": 11.706807136535645
+  }
+}

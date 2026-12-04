@@ -1,4 +1,4 @@
-"""Reviewer item: one genuine extrapolation test.
+"""One extrapolation test.
 
 Anchor at 0/10/20 per cent tie loss and hold out 30 per cent, which
 lies OUTSIDE the anchored range; the family's existing held-out levels

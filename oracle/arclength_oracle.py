@@ -1,4 +1,4 @@
-"""Post-peak CSFM oracle for P3 — displacement-controlled Picard driver.
+"""Post-peak CSFM oracle: displacement-controlled Picard driver.
 
 The production solver `src/core/csfm/continuum.ts` is load-controlled: it
 advances lambda on a fixed schedule and Picard-iterates the secant
@@ -12,7 +12,7 @@ rotating-compression-field constitutive map as `continuum.ts::membrane()`
 but drives the solve in *displacement* control: the y-displacement at the
 load patch is prescribed to delta_n, the corresponding reaction R is read
 off the internal force, and lambda_n = -R / P_ref. Past the peak, delta
-keeps growing while lambda drops — that descending branch is the P3
+keeps growing while lambda drops; that descending branch is the
 reference curve.
 
 NumPy-only on purpose: it is a *third* independent constitutive
@@ -42,9 +42,7 @@ import numpy as np
 EPS = 1e-12
 
 
-# --------------------------------------------------------------------------- #
 # Constitutive primitives
-# --------------------------------------------------------------------------- #
 
 
 @dataclass(frozen=True)
@@ -166,9 +164,7 @@ def membrane(
     return sigma, D, diag
 
 
-# --------------------------------------------------------------------------- #
 # Mesh + boundary application (CST triangles, identical layout to continuum.ts)
-# --------------------------------------------------------------------------- #
 
 
 @dataclass(frozen=True)
@@ -279,9 +275,7 @@ def build_mesh(prob: Problem) -> Mesh:
                 load_dofs=load_node_ids, fixed=fixed, F_ref=F_ref)
 
 
-# --------------------------------------------------------------------------- #
 # Assembly + displacement-controlled Picard
-# --------------------------------------------------------------------------- #
 
 
 def assemble(u: np.ndarray, prob: Problem, mesh: Mesh,
@@ -355,9 +349,7 @@ def picard_displacement_controlled(
     return converged, lam, u
 
 
-# --------------------------------------------------------------------------- #
 # Driver: sweep delta and trace the lambda-delta curve through the limit point
-# --------------------------------------------------------------------------- #
 
 
 @dataclass

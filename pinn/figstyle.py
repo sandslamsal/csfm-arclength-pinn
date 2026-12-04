@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Shared publication style for the arc-length PINN (P3) figures.
+"""Shared publication style for the arc-length PINN figures.
 
-Carried over from the cable-force-identification manuscript style and
-retuned for this paper.  The rules are unchanged in spirit:
+The rules:
 
 * figures are designed at their FINAL printed width, so type renders at
-  true size.  The manuscript is Elsevier ``cas-sc`` single column with
+  true size.  The paper is set in Elsevier ``cas-sc`` single column with
   ``\\textwidth = 6.48 in``, so ``FIG_W = 6.5`` is a figure included at
   ``width=\\linewidth`` and ``HALF_W = 3.15`` is a side-by-side panel.  A
   figure included at ``0.8\\linewidth`` is drawn 0.8 as wide, not shrunk
@@ -82,14 +81,14 @@ ENTITY = {
                       label='displacement-controlled reference',
                       label_math='displacement-controlled reference'),
     'pinn': dict(color=GREEN, ls='--', marker='s',
-                 label='arc-length PINN',
-                 label_math='arc-length PINN'),
+                 label='arc-length network',
+                 label_math='arc-length network'),
     'loadctrl': dict(color=VERM, ls=(0, (1.4, 1.3)), marker='D',
                      label='load-controlled solver',
                      label_math='load-controlled solver'),
     'elastic': dict(color=GRAY, ls=(0, (5, 2)), marker='x',
-                    label='elastic warm start',
-                    label_math='elastic warm start'),
+                    label='elastic response',
+                    label_math='elastic response'),
     'measured': dict(color=ORANGE, ls='-', marker='o',
                      label='measured backbone',
                      label_math='measured backbone'),
@@ -397,7 +396,7 @@ def bbox_artists(fig, margin=0.5):
     return keep or None
 
 
-# ---------------------------------------------------------------- geometry
+# geometry
 # A legend or an annotation must never sit on top of data.  These helpers
 # measure where the data actually are and drop the legend into the emptiest
 # region, which is more reliable than choosing a corner by eye and then

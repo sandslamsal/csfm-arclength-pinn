@@ -1,4 +1,4 @@
-"""Generate publication-quality PNG figures for the P3 manuscript.
+"""Generate the figures of the arc-length PINN study.
 
 Outputs (all in ../figures/, all PNG at 300 dpi):
   geometry.png            beam geometry, reinforcement layout, mesh, BCs
@@ -79,9 +79,7 @@ def pinn_curve_with_grads(net: ArclengthPINN, prob: DeepBeam, n: int = 200):
             duy.detach().numpy().squeeze())
 
 
-# --------------------------------------------------------------------------- #
 # Figure 1: equilibrium path overlay
-# --------------------------------------------------------------------------- #
 
 
 def fig_equilibrium_path():
@@ -92,7 +90,7 @@ def fig_equilibrium_path():
     bracket" between it and the consistent-tangent follower. That framing
     is withdrawn: the two solvers do not bracket a quantity, one satisfies
     equilibrium and the other does not. The two consistent-tangent solvers
-    agree with each other to 1.4 % (1.3628 and 1.3818) while the secant
+    agree with each other to 1.3 % (1.3637 and 1.3817) while the secant
     sits 66 % above both, so they are drawn as reference and independent
     confirmation, and the secant curve is kept only as a faint superseded
     trace so the size of the error stays visible.
@@ -109,10 +107,22 @@ def fig_equilibrium_path():
     ref_lam = np.array(fam["lam"])
     ref_pk_lam, ref_pk_delta = fam["lam_max"], fam["delta_peak"]
 
-    # independent consistent-tangent follower: corroboration, not a branch
-    cris = json.load(open(HERE.parent / "oracle" / "deepbeam_crisfield.json"))
-    cris_delta = np.array([p["delta"] for p in cris["curve"]])
-    cris_lam = np.array([p["lam"] for p in cris["curve"]])
+    # independent follower with the same rigid platen; the
+    # submitted figure drew a follower that loaded the patch nodes with
+    # equal forces, a different load introduction
+    cris = json.load(open(HERE.parent / "oracle"
+                          / "crisfield_platen_deepbeam.json"))
+    # the follower passes its limit point (1.3637 at 4.26 mm), descends to
+    # 4.93 mm and then reverses and retraces the ascending branch; only
+    # the forward trace, up to the largest deflection, is drawn
+    allp = cris["points"]
+    k_rev = int(np.argmax([p["delta"] for p in allp]))
+    pts = [p for p in allp[:k_rev + 1] if p["converged"]]
+    cris_delta = np.array([p["delta"] for p in pts])
+    cris_lam = np.array([p["lam"] for p in pts])
+    # second converged path of the same discrete equations (path B)
+    pb = json.load(open(HERE.parent / "oracle" / "mesh_pred_40x20_L0.00.json"))
+    pb_delta = np.array(pb["delta"]); pb_lam = np.array(pb["lam"])
 
     # superseded secant reference, shown faintly
     sec = json.load(open(HERE.parent / "oracle" / "deepbeam_oracle.json"))
@@ -130,25 +140,27 @@ def fig_equilibrium_path():
 
     # superseded secant curve, faint
     ax.plot(sec_delta, sec_lam, color='0.80', lw=1.4, ls=(0, (1, 2)),
-            zorder=1, label='secant fixed point (superseded)')
+            zorder=1, label='secant fixed point (not in equilibrium)')
 
     # the reference
     ax.plot(ref_delta, ref_lam,
             **F.style('reference', marker='none', label=False), lw=2.6,
-            label='equilibrium-converged reference')
+            label='residual-converged reference (path A)')
     ax.plot(ref_pk_delta, ref_pk_lam, "*", color=F.BLACK, ms=11,
             mec="white", mew=0.6, zorder=6)
 
-    # independent confirmation
+    # second converged path and the independent follower
+    ax.plot(pb_delta, pb_lam, color=F.BLACK, lw=1.2, ls=(0, (1, 1.2)),
+            label='second converged path (B)')
     ax.plot(cris_delta, cris_lam,
             **F.style('crackband', marker='none', label=False), lw=1.8,
-            label='consistent-tangent follower (independent)')
+            label='independent follower, same loading plate')
 
     # The un-anchored network: subdued, with direction arrows along the
     # trace so the traversal (the claim) is visible in the ink, and a
     # short curved tag for the level (not the claim).
     ax.plot(delta, lam, color=F.GREEN, ls=(0, (4, 2)), lw=1.8,
-            alpha=0.55, label='arc-length PINN, un-anchored')
+            alpha=0.55, label='arc-length network, un-anchored')
     ax.plot(delta[i_peak], lam[i_peak], "*", color=F.GREEN, ms=10,
             mec="white", mew=0.6, zorder=6, alpha=0.75)
     # s-direction arrows: three small heads along the curve, the last
@@ -161,7 +173,7 @@ def fig_equilibrium_path():
             arrowstyle='-|>', mutation_scale=12, color=F.GREEN,
             alpha=0.85, lw=0, zorder=5))
     k_tag = int(0.66 * len(delta))
-    ax.annotate("level inadmissible (boundary audit);\nthe claim is the fold",
+    ax.annotate("level not in equilibrium\n(free-body check)",
                 xy=(delta[k_tag], lam[k_tag]),
                 xytext=(delta[k_tag] - 1.15, lam[k_tag] + 0.16),
                 fontsize=F.FS_ANNOT, color="0.35", ha="right",
@@ -170,14 +182,12 @@ def fig_equilibrium_path():
                                 connectionstyle="arc3,rad=0.15",
                                 shrinkA=2, shrinkB=7))
 
-    # The closed-form tie band: the admissible ceiling drawn as a band
-    # from yield to ultimate, with the reference star landing inside it.
-    ax.axhspan(1.35, 1.48, color=F.ORANGE, alpha=0.13, lw=0, zorder=1)
+    # The closed-form bound: two lines, yield and ultimate, with the
+    # reference star landing between them (no background shading).
     for lb in (1.35, 1.48):
-        ax.axhline(lb, color='0.5', lw=0.8, ls='--', alpha=0.8, zorder=2)
-    ax.text(9.95, 1.52, "closed-form tie band, yield 1.35 to "
-            "ultimate 1.48;\nthe reference peaks inside it",
-            fontsize=F.FS_ANNOT, color="0.38", ha="right", va="bottom",
+        ax.axhline(lb, color='0.45', lw=0.9, ls='--', zorder=2)
+    ax.text(9.95, 1.31, "closed-form bound:\nyield 1.35, ultimate 1.48",
+            fontsize=F.FS_ANNOT, color="0.38", ha="right", va="top",
             linespacing=1.3)
 
     # peaks annotated at their stars, not in a corner box
@@ -200,7 +210,7 @@ def fig_equilibrium_path():
     ax.set_xlim(0, delta.max() * 1.02)
     ax.set_ylim(0, max(lam.max(), sec_lam.max()) * 1.12)
     F.clean(ax)
-    F.heading(ax, 'the fold, traced in one forward pass')
+    F.heading(ax, 'the curve passes the peak in one forward pass')
     F.place_legend(ax, fontsize=F.FS_LEGEND)
     out = FIGDIR / "equilibrium_path.png"
     F.save(fig, out)
@@ -224,8 +234,9 @@ def fig_speed_profile():
     speed2_x = dux ** 2     # transverse (x) speed^2
 
     fig, ax = plt.subplots(figsize=(4.5, 3.1))
-    ax.axhspan(target2 * 0.95, target2 * 1.05, color='0.92', lw=0,
-               label="\u00b15 % band")
+    for k, f in enumerate((0.95, 1.05)):
+        ax.axhline(target2 * f, color='0.55', ls=(0, (1, 1.5)), lw=0.9,
+                   label="\u00b15 %" if k == 0 else None)
     ax.axhline(target2, color='0.55', ls=(0, (5, 2)), lw=1.2,
                label=f"target {int(target2)} mm\u00b2")
     ax.plot(s, speed2, color=F.BLACK, ls='-', lw=2.2,
@@ -246,9 +257,7 @@ def fig_speed_profile():
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- #
 # Figure 3: loss history across the 9 stages
-# --------------------------------------------------------------------------- #
 
 
 def fig_loss_history():
@@ -340,11 +349,9 @@ def fig_loss_history():
     ax_phys.semilogy(r_x, r_eq, "o-", color=F.color('l_eq'), lw=1.2,
                      ms=2.8, mfc="white", mec=F.color('l_eq'), alpha=0.95)
 
-    # phase shading on both panels: alternating neutral greys, darker for
-    # the bypassed band, light tint for the refinement segment
+    # phase boundaries on both panels as lines (no background shading)
     for ax in (ax_phys, ax_arc):
-        ax.axvspan(x_el, x_el + BAND, color="0.85", lw=0, zorder=0)
-        ax.axvspan(rx0 - GAP / 2, x_end, color="0.94", lw=0, zorder=0)
+        ax.axvline(x_el, color="0.6", lw=0.6)
         for d in el_divs + cr_divs:
             ax.axvline(d, color="0.75", lw=0.4, ls=":")
         ax.axvline(x_el + BAND, color="0.6", lw=0.6)
@@ -402,9 +409,7 @@ def fig_loss_history():
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- #
 # Figure 4: parametrisation diagram - delta(s) and lambda(s) side by side
-# --------------------------------------------------------------------------- #
 
 
 def fig_parametrisation():
@@ -443,16 +448,14 @@ def fig_parametrisation():
     for ax in (ax1, ax2):
         F.clean(ax)
     F.panel(ax1, 'a', 'the deflection sweeps the window')
-    F.panel(ax2, 'b', 'the load factor folds')
+    F.panel(ax2, 'b', 'the load factor passes its peak')
     fig.tight_layout()
     out = FIGDIR / "parametrisation.png"
     F.save(fig, out)
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- #
 # Figure 5: beam geometry with mesh, reinforcement, BCs
-# --------------------------------------------------------------------------- #
 
 
 def fig_geometry():
@@ -555,7 +558,7 @@ def fig_geometry():
             va="center")
     ax.text(L / 2, H + 5 + arr_len + 18,
             rf"$P_{{\rm ref}} = {int(prob.P / 1000)}$ kN, "
-            rf"bearing {int(bearing)} mm",
+            rf"loaded patch {int(bearing)} mm",
             ha="center", va="bottom", color=F.VERM,
             fontsize=F.FS_LABEL)
 
@@ -587,9 +590,7 @@ def fig_geometry():
     plt.close(fig)
 
 
-# --------------------------------------------------------------------------- #
 # Figure 6: stress field at three characteristic load levels
-# --------------------------------------------------------------------------- #
 
 
 def fig_stress_field():
@@ -750,9 +751,7 @@ def fig_stress_field():
     print(f"-> {out}")
 
 
-# --------------------------------------------------------------------------- #
 # Figure 7: network architecture (boxes-and-arrows diagram)
-# --------------------------------------------------------------------------- #
 
 
 def fig_architecture():
@@ -844,9 +843,7 @@ def fig_architecture():
 
 
 def main() -> None:
-    # the five raster figures the manuscript includes; the architecture
-    # figure is TikZ (figures/architecture.tex) and stress_field is not
-    # currently included
+    # the architecture figure is TikZ (figures/architecture.tex)
     fig_geometry()
     fig_parametrisation()
     fig_equilibrium_path()

@@ -105,11 +105,12 @@ def main() -> None:
     for r in rows:
         dx, dy = (8, 6) if r["name"] != "canonical" else (-8, -14)
         ha = "left" if r["name"] != "canonical" else "right"
-        ax.annotate(r["name"].replace("w_free = ", "w = "),
+        ax.annotate("adaptive weight" if r["name"] == "canonical"
+                    else r["name"].replace("w_free = ", "w = "),
                     (r["free"], r["reach_frac"] * 100),
                     textcoords="offset points", xytext=(dx, dy),
                     fontsize=F.FS_ANNOT, color="0.35", ha=ha)
-    ax.axhspan(0, 10, color="0.93", lw=0, zorder=0)
+    ax.axhline(10, color="0.55", lw=0.8, ls=(0, (1, 1.5)), zorder=1)
     ax.text(0.98, 0.22, "path does not advance", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=F.FS_ANNOT, color="0.45")
     ax.set_xscale("log")

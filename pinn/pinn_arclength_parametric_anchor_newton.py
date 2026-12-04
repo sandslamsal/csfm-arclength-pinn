@@ -136,7 +136,7 @@ def main() -> None:
     # migrating with the design parameter, because the post-peak field
     # physically bifurcates at the limit point and is not mirror
     # symmetric. The canonical single-design network does not use it
-    # either; see the symmetry caveat in the manuscript's limitations.
+    # either.
     net.symmetric = False
     net.load_state_dict(torch.load(ckpt))
     print(f"[anchor] warm start {ckpt.name}: S_max={S_MAX} "

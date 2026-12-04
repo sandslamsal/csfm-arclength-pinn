@@ -159,7 +159,7 @@ def main() -> None:
                mew=1.4, color="0.35", label="measured backbone"),
         Line2D([], [], ls="-", lw=2.2, color="0.35", label="reference"),
         Line2D([], [], ls=(0, (6, 2, 1.4, 2)), lw=2.0, color="0.35",
-               label="arc-length PINN"),
+               label="arc-length network"),
     ]
     # Upper right is the one in-axes region with no content: the
     # curves end by 45 mm below 880 kN and the VK3 star tops out at
@@ -174,7 +174,8 @@ def main() -> None:
     # would show the agreement there and conceal the early branch, which
     # is where the reference and the specimens actually differ.
     axi = ax.inset_axes([0.505, 0.085, 0.470, 0.380])
-    axi.axhspan(-5, 5, color="0.88", lw=0, zorder=0)
+    for yb in (-5, 5):                       # +-5 % as lines, no shading
+        axi.axhline(yb, color="0.55", lw=0.7, ls=(0, (1, 1.5)), zorder=1)
     axi.axhline(0, color="0.45", lw=0.8, zorder=1)
     for u, cfg in UNITS.items():
         d, V, _ = reference(cfg)
@@ -196,7 +197,7 @@ def main() -> None:
     axi.text(0.03, 0.97, "deviation from measured  (%)",
              transform=axi.transAxes, fontsize=F.FS_SMALL, color="0.35",
              ha="left", va="top")
-    axi.text(0.97, 0.05, "grey band: within 5 %", transform=axi.transAxes,
+    axi.text(0.97, 0.05, "dotted: \u00b15 %", transform=axi.transAxes,
              fontsize=F.FS_SMALL, color="0.45", ha="right", va="bottom")
     # opaque and above the backbones: the VK3 measured branch drops
     # steeply across this corner of the panel
@@ -211,10 +212,8 @@ def main() -> None:
     mod = np.array([r[3] for r in rows])
 
     lo, hi = np.minimum(meas, ult), np.maximum(meas, ult)
-    ax_s.fill_between(rho, lo, hi, color=F.ORANGE, alpha=0.25, lw=0,
-                      zorder=1)
     ax_s.plot(rho, meas, "-o", color=F.ORANGE, lw=2.0, ms=6.0,
-              mec="white", mew=0.7, zorder=4, label="measured, digitised peak")
+              mec="white", mew=0.7, zorder=4, label="measured, digitized peak")
     ax_s.plot(rho, ult, ls=(0, (3, 2)), marker="v", color=F.ORANGE,
               lw=1.3, ms=5.0, mfc="white", mew=1.2, alpha=0.85, zorder=3,
               label="measured, reported ultimate")

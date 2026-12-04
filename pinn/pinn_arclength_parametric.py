@@ -104,7 +104,10 @@ def compute_losses_p(net: ParametricArclengthPINN, prob: DeepBeam,
     fc = mat.fc
 
     def th(n: int) -> Tensor:
-        return torch.full((n, 1), float(theta_val))
+        # a scalar theta (tie-loss family) or a sequence of them (the
+        # two-parameter family); one row per collocation point
+        return torch.as_tensor(theta_val, dtype=torch.float32
+                               ).reshape(1, -1).expand(n, -1).clone()
 
     # ---- interior equilibrium ----------------------------------------
     xi, yi = prob.interior(N_INT, gen)
@@ -165,9 +168,7 @@ def compute_losses_p(net: ParametricArclengthPINN, prob: DeepBeam,
     return out
 
 
-# --------------------------------------------------------------------------- #
 # Parametric elastic pre-training
-# --------------------------------------------------------------------------- #
 
 
 def pretrain_parametric(net: ParametricArclengthPINN, prob: DeepBeam,
@@ -212,9 +213,7 @@ def pretrain_parametric(net: ParametricArclengthPINN, prob: DeepBeam,
             "delta_fe": delta_fe}
 
 
-# --------------------------------------------------------------------------- #
 # Training
-# --------------------------------------------------------------------------- #
 
 
 def train(prob: DeepBeam, out_dir: Path) -> dict:
@@ -228,7 +227,7 @@ def train(prob: DeepBeam, out_dir: Path) -> dict:
     # migrating with the design parameter, because the post-peak field
     # physically bifurcates at the limit point and is not mirror
     # symmetric. The canonical single-design network does not use it
-    # either; see the symmetry caveat in the manuscript's limitations.
+    # either.
     net.symmetric = False
     out_dir.mkdir(parents=True, exist_ok=True)
 

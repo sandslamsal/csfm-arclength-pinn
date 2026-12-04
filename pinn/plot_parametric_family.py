@@ -74,7 +74,7 @@ def main() -> None:
             ax_p.plot(loss * 100, r["peak_lam"], "_", ms=11,
                       color=col, mew=2.0, zorder=2)
 
-    ax.set_xlabel(r"midspan deflection $\delta$  (mm)")
+    ax.set_xlabel(r"loaded-patch deflection $\delta$  (mm)")
     ax.set_ylabel(r"load factor $\lambda$")
     # The equilibrium-converged reference spans 7 mm, and the anchor is
     # masked beyond it, so the network's sweep continues unconstrained
@@ -85,9 +85,9 @@ def main() -> None:
     F.clean(ax)
     from matplotlib.lines import Line2D
     ax.legend(handles=[
-        Line2D([], [], color="0.35", lw=2.0, label="PINN, trained level"),
+        Line2D([], [], color="0.35", lw=2.0, label="network, anchored level"),
         Line2D([], [], color="0.35", lw=2.0, ls=(0, (5, 2)),
-               label="PINN, held-out level"),
+               label="network, withheld level"),
         Line2D([], [], color="0.55", lw=1.1, label="reference envelope"),
     ], loc="lower right", fontsize=F.FS_ANNOT)
 
@@ -96,11 +96,11 @@ def main() -> None:
     F.clean(ax_p)
     ax_p.legend(handles=[
         Line2D([], [], ls="none", marker="o", color="0.35",
-               mec="white", ms=7, label="PINN"),
+               mec="white", ms=7, label="network"),
         Line2D([], [], ls="none", marker="_", color="0.35", mew=2.0,
                ms=11, label="reference"),
         Line2D([], [], ls="none", marker="o", mfc="white", mec="0.35",
-               mew=1.6, ms=7, label="held out"),
+               mew=1.6, ms=7, label="withheld"),
     ], loc="best", fontsize=F.FS_ANNOT)
 
     fig.tight_layout(rect=(0, 0, 1, 0.93))

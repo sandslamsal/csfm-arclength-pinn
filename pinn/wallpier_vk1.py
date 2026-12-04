@@ -1,4 +1,4 @@
-"""VK1 wall-pier problem for the P3 arc-length PINN.
+"""VK1 wall-pier problem for the arc-length PINN.
 
 A torch-side mirror of `oracle/arclength_oracle_vk1.py::VK1Problem`,
 with the BC-sampling and reinforcement-field interface that

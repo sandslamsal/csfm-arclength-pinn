@@ -179,12 +179,12 @@ def draw_corbel_overlay(ax):
             mec="white", mew=0.6, zorder=6)
     ax.plot(delta_p, lam_p,
             **F.style('anchored', marker='none', label=False), lw=2.4,
-            label=r"arc-length PINN, $\lambda$-anchored")
+            label=r"arc-length network, $\lambda$-anchored")
     ax.plot(delta_p[i_peak], lam_p[i_peak], "*", color=F.SKY, ms=11,
             mec="white", mew=0.6, zorder=6)
 
     ax.text(0.030, 0.985,
-            rf"PINN peak $\lambda = {lam_p[i_peak]:.2f}$"
+            rf"network peak $\lambda = {lam_p[i_peak]:.2f}$"
             rf" at $\delta = {delta_p[i_peak]:.1f}$ mm" + "\n"
             rf"reference there: {csfm_at_pinn_peak:.2f}"
             rf" ({in_window_err:+.1f} %)" + "\n"
@@ -199,8 +199,7 @@ def draw_corbel_overlay(ax):
     # to compare against, so the panel says so rather than leaving the
     # PINN trace to run on alone.
     d_end = float(ref_delta.max())
-    ax.axvspan(d_end, max(delta_p.max(), ref_delta.max()) * 1.02,
-               color="0.93", lw=0, zorder=0)
+    ax.axvline(d_end, color="0.55", lw=0.8, ls=(0, (1, 1.5)), zorder=1)
     ax.text(d_end + 0.72, 0.675, "reference ends",
             transform=ax.get_xaxis_transform(), fontsize=F.FS_SMALL,
             color="0.5", ha="center", va="bottom", rotation=90)
@@ -218,7 +217,8 @@ def draw_corbel_overlay(ax):
     axi = ax.inset_axes([0.455, 0.335, 0.510, 0.300])
     m = (delta_p >= float(ref_delta.min())) & (delta_p <= d_end)
     dev = (lam_p[m] / np.interp(delta_p[m], ref_delta, ref_env) - 1) * 100.0
-    axi.axhspan(-5, 5, color="0.88", lw=0, zorder=0)
+    for yb in (-5, 5):                       # +-5 % as lines, no shading
+        axi.axhline(yb, color="0.55", lw=0.7, ls=(0, (1, 1.5)), zorder=1)
     axi.axhline(0, color="0.45", lw=0.8, zorder=1)
     axi.plot(delta_p[m], dev, color=F.SKY, lw=1.6, zorder=3)
     axi.set_xlim(0, d_end)
@@ -230,7 +230,7 @@ def draw_corbel_overlay(ax):
         axi.spines[sp].set_visible(False)
     for sp in ("left", "bottom"):
         axi.spines[sp].set_linewidth(0.7)
-    axi.text(0.97, 0.97, "PINN minus reference  (%)",
+    axi.text(0.97, 0.97, "network minus reference  (%)",
              transform=axi.transAxes, fontsize=F.FS_SMALL, color="0.35",
              ha="right", va="top")
     # Below about 1 mm the branch is near-vertical, so a difference read

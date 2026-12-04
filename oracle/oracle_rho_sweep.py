@@ -3,7 +3,7 @@ the deep beam: equilibrium paths at a family of soffit-tie ratios rho_tie,
 representing 0-40% corrosion section loss of the main tension tie.
 
 Uses the SAME solver, mesh (40x20 CST) and stepping (delta_max = 20 mm in
-80 steps) as run_deepbeam.py, whose nominal-rho curve is the manuscript's
+80 steps) as run_deepbeam.py, whose nominal-rho curve is the secant
 displacement-controlled reference (peak lambda = 2.29). These curves are
 the validation references for the parametric (x, y, s, theta) arc-length
 PINN with theta = rho_tie.
